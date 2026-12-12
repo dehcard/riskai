@@ -28,7 +28,7 @@ nav a:not(.btn){color:#333}
 .btn{display:inline-flex;align-items:center;gap:8px;background:#111;color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px;transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
 .btn.out{background:none;color:#111}
-.hero{text-align:center;padding:60px 0 40px}
+.hero{text-align:center;padding-top:60px;padding-bottom:40px}
 .pill{display:inline-block;background:var(--sky);color:#1d4f8f;font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;margin-bottom:22px}
 h1{font-size:clamp(40px,7vw,76px);line-height:1.05;letter-spacing:-.03em;font-weight:700}
 .hero p{max-width:600px;margin:20px auto 28px;color:var(--mut);font-size:18px}
@@ -71,7 +71,35 @@ summary{font-weight:700;cursor:pointer}details p{color:var(--mut);margin-top:8px
 .cta p{margin:12px 0 26px;color:#355}
 footer .w{display:flex;justify-content:space-between;padding:30px 24px;font-size:13px;color:var(--mut);border-top:1px solid var(--line);flex-wrap:wrap;gap:12px}
 footer nav{gap:20px;font-weight:400}
-@media(max-width:760px){nav a:not(.btn){display:none}.feat{grid-template-columns:1fr;gap:28px;padding:44px 0}.feat:nth-child(even) .txt{order:0}.grid3{grid-template-columns:1fr}.scr{padding:28px 22px 80px}.note{display:none}}
+.feat>*{min-width:0}
+.lines{width:100%;max-width:260px}.lines i{width:100%}
+img{max-width:100%}
+@media(max-width:760px){
+body{overflow-x:hidden}
+.w{padding:0 18px}
+header .w{height:60px}header img{height:24px}
+header nav{gap:0}header nav a:not(.btn){display:none}header nav .btn{padding:9px 14px;font-size:13px}
+.hero{padding-top:34px;padding-bottom:20px}
+.pill{font-size:12px;padding:5px 12px;margin-bottom:16px}
+h1{font-size:40px}
+.hero p{font-size:16px;margin:16px auto 22px}
+.acts{flex-direction:column;align-items:stretch}.acts .btn{justify-content:center}
+.tags span{font-size:12px}
+.tab{margin-top:32px;padding:8px;border-radius:22px}
+.scr{padding:22px 18px 70px;border-radius:15px}.scr h3{font-size:19px}.scr p{font-size:14px}
+.hand{font-size:22px}
+.note{display:none}
+.feat{grid-template-columns:1fr;gap:22px;padding:40px 0}.feat:nth-child(even) .txt{order:0}
+.feat p{font-size:15px}
+.box{min-height:220px;padding:24px;border-radius:22px}
+.box .hand{font-size:26px!important}.box span{text-align:center}
+.cads{grid-template-columns:repeat(3,1fr);width:100%;gap:10px}.cads div{height:80px;font-size:11px}
+.steps{padding:60px 0}.steps h2,.faq h2{font-size:30px;margin-bottom:26px}
+.grid3{grid-template-columns:1fr}
+.faq{padding:60px 18px}
+.cta{margin:0 12px 40px;padding:56px 20px;border-radius:26px}
+footer .w{flex-direction:column;align-items:center;text-align:center}
+}
 </style>
 </head>
 <body>
