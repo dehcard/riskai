@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riskaí — Escreva por cima de tudo</title>
+<meta name="description" content="O Riskaí coloca uma caneta flutuante sobre qualquer app do seu tablet. Risque, grife e tire prints de PDFs, aulas e sites, e guarde tudo em cadernos organizados.">
+<meta property="og:title" content="Riskaí — Escreva por cima de tudo">
+<meta property="og:description" content="Caneta flutuante para Android: risque, grife e guarde tudo em cadernos.">
+<meta property="og:image" content="icone.png">
+<link rel="icon" href="icone.png">
+<style>
+@font-face{font-family:J;src:url(fontes/plus_jakarta_regular.ttf);font-weight:400}
+@font-face{font-family:J;src:url(fontes/plus_jakarta_semibold.ttf);font-weight:600}
+@font-face{font-family:J;src:url(fontes/plus_jakarta_bold.ttf);font-weight:700}
+@font-face{font-family:Hand;src:url(fontes/hand_caveat.ttf)}
+:root{--bg:#faf7f0;--ink:#111;--mut:#6b6b6b;--card:#fff;--line:#e8e3d8;--blue:#2f6fe4;--yel:#ffe36b;--sky:#cfe6f7}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:J,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:inherit;text-decoration:none}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:9;background:rgba(250,247,240,.85);backdrop-filter:blur(10px)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:68px}
+header img{height:30px}
+nav{display:flex;gap:28px;align-items:center;font-size:14px;font-weight:600}
+nav a:not(.btn){color:#333}
+.btn{display:inline-flex;align-items:center;gap:8px;background:#111;color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.out{background:none;color:#111}
+.hero{text-align:center;padding:60px 0 40px}
+.pill{display:inline-block;background:var(--sky);color:#1d4f8f;font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;margin-bottom:22px}
+h1{font-size:clamp(40px,7vw,76px);line-height:1.05;letter-spacing:-.03em;font-weight:700}
+.hero p{max-width:600px;margin:20px auto 28px;color:var(--mut);font-size:18px}
+.acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.tags span{background:#ece7dc;font-size:13px;padding:5px 12px;border-radius:999px;font-weight:600;color:#444}
+.tab{margin:48px auto 0;max-width:880px;background:#111;border-radius:34px;padding:18px;box-shadow:0 40px 80px -30px rgba(0,0,0,.35)}
+.scr{background:#fffdf8;border-radius:20px;padding:46px 52px 90px;text-align:left;position:relative;overflow:hidden}
+.scr h3{font-size:24px;margin-bottom:16px}
+.scr p{font-size:16px;color:#333;margin-bottom:14px}
+mark{background:var(--yel);padding:0 2px}
+.circ{border:2.5px solid var(--blue);border-radius:50%;padding:2px 8px;margin:-2px -8px}
+.und{text-decoration:underline wavy #e24a4a;text-underline-offset:5px}
+.hand{font-family:Hand;color:var(--blue);font-size:26px;transform:rotate(-6deg);display:inline-block}
+.note{position:absolute;right:26px;top:26px;width:180px;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:14px;transform:rotate(3deg)}
+.note b{font-size:13px}.note i{display:block;height:3px;border-radius:3px;background:#222;margin:10px 0}
+.bar{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:#111;border-radius:999px;padding:9px 16px;display:flex;gap:12px}
+.bar s{width:16px;height:16px;border-radius:50%;background:#555;display:block;text-decoration:none}
+.bar s:nth-child(2){background:var(--blue)}.bar s:nth-child(3){background:var(--yel)}.bar s:nth-child(4){background:#e24a4a}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;padding:70px 0}
+.feat:nth-child(even) .txt{order:2}
+.feat h2{font-size:clamp(28px,4vw,40px);line-height:1.1;letter-spacing:-.02em;margin-bottom:14px}
+.feat p{color:var(--mut);font-size:17px}
+.box{background:var(--card);border-radius:28px;min-height:300px;padding:34px;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 0 var(--line)}
+.lines i{display:block;height:4px;border-radius:4px;margin:20px 0;width:260px}
+.cads{display:grid;grid-template-columns:repeat(3,90px);gap:16px}
+.cads div{height:110px;border-radius:12px;font-size:12px;font-weight:600;padding:8px;display:flex;align-items:flex-end}
+.steps{background:#111;color:#fff;padding:90px 0;text-align:center}
+.steps h2{font-size:38px;margin-bottom:40px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:left}
+.grid3 div{background:#222;border-radius:18px;padding:26px}
+.grid3 b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:#111;margin-bottom:14px}
+.grid3 h4{font-size:18px;margin-bottom:6px}.grid3 p{color:#aaa;font-size:15px}
+.faq{max-width:760px;margin:0 auto;padding:90px 24px}
+.faq h2{font-size:38px;margin-bottom:28px}
+details{background:#fff;border-radius:16px;padding:20px 24px;margin-bottom:12px}
+summary{font-weight:700;cursor:pointer}details p{color:var(--mut);margin-top:8px}
+.cta{background:var(--sky);border-radius:36px;text-align:center;padding:80px 24px;margin:0 24px 60px}
+.cta h2{font-size:clamp(32px,5vw,52px);letter-spacing:-.02em}
+.cta p{margin:12px 0 26px;color:#355}
+footer .w{display:flex;justify-content:space-between;padding:30px 24px;font-size:13px;color:var(--mut);border-top:1px solid var(--line);flex-wrap:wrap;gap:12px}
+footer nav{gap:20px;font-weight:400}
+@media(max-width:760px){nav a:not(.btn){display:none}.feat{grid-template-columns:1fr;gap:28px;padding:44px 0}.feat:nth-child(even) .txt{order:0}.grid3{grid-template-columns:1fr}.scr{padding:28px 22px 80px}.note{display:none}}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <a href="#"><img src="logo.png" alt="Riskaí"></a>
+  <nav><a href="#recursos">Recursos</a><a href="#passos">Como funciona</a><a href="#faq">Perguntas</a><a href="https://dehcard.github.io/caneta-flutuante-privacidade/">Privacidade</a><a class="btn" href="#baixar">Baixar grátis ↓</a></nav>
+</div></header>
+
+<section class="hero w">
+  <span class="pill">✦ Novo: comentários com print e escrita à mão</span>
+  <h1>Escreva por cima de tudo</h1>
+  <p>O Riskaí coloca uma caneta flutuante sobre qualquer app do seu tablet. Risque, grife e tire prints de PDFs, aulas e sites, e guarde tudo em cadernos organizados.</p>
+  <div class="acts"><a class="btn" href="#baixar">Baixar no Google Play →</a><a class="btn out" href="#recursos">Ver como funciona</a></div>
+  <div class="tags"><span>Sobre qualquer app</span><span>Cadernos</span><span>PDF</span><span>Prints</span><span>Marca-texto</span></div>
+  <div class="tab"><div class="scr">
+    <div class="note"><b>Resumo</b><i></i><i style="background:var(--blue)"></i><i style="width:70%"></i></div>
+    <h3>Direito Tributário — Aula 7</h3>
+    <p><mark>O lançamento tributário é o procedimento administrativo</mark> tendente a verificar a ocorrência do fato gerador da obrigação correspondente.</p>
+    <p><span class="circ">A atividade</span> administrativa de <mark>lançamento é vinculada e obrigatória</mark>, sob pena de responsabilidade funcional. <span class="hand">cai na prova!</span></p>
+    <p class="und">Modalidades: de ofício, por declaração e por homologação.</p>
+    <div class="bar"><s></s><s></s><s></s><s></s><s></s></div>
+  </div></div>
+</section>
+
+<main class="w" id="recursos">
+  <div class="feat"><div class="txt"><h2>Caneta por cima de tudo</h2><p>Uma barra flutuante acompanha você em qualquer app: PDF, navegador, aula em vídeo. Toque duas vezes para alternar entre escrever e rolar a tela.</p></div>
+    <div class="box"><div class="lines"><i style="background:#222"></i><i style="background:var(--blue)"></i><i style="background:var(--yel);height:14px"></i><i style="background:#222;width:180px"></i></div></div></div>
+  <div class="feat"><div class="txt"><h2>Cadernos que se organizam</h2><p>Pastas, subpastas, tags e favoritos. Abra vários cadernos em abas e importe PDFs mantendo o tamanho original das páginas.</p></div>
+    <div class="box" style="background:var(--sky)"><div class="cads"><div style="background:#ffe36b">Tributário</div><div style="background:#f7c6d0">Contabilidade</div><div style="background:#c6e8c0">Português</div><div style="background:#e9e2d4">Direito Adm.</div><div style="background:#d6c8f2">Auditoria</div><div style="background:#fff">Raciocínio</div></div></div></div>
+  <div class="feat"><div class="txt"><h2>Sua letra vira texto</h2><p>Escreva à mão e o Riskaí converte para texto digitado, na fonte que você escolher, respeitando a linha e o tamanho da sua escrita.</p></div>
+    <div class="box" style="flex-direction:column;gap:14px"><span class="hand" style="transform:none;font-size:34px;color:#222">lançamento é vinculado</span><span style="font-size:26px">↓</span><span style="font-size:26px;font-weight:600">lançamento é vinculado</span></div></div>
+  <div class="feat"><div class="txt"><h2>Comentários, carimbos e fitas</h2><p>Fixe comentários com print e escrita à mão, use carimbos prontos, fitas coloridas e formas. Tudo para estudar como no papel.</p></div>
+    <div class="box" style="font-size:44px;gap:18px;flex-wrap:wrap">⭐ ✅ ❗ 📌 💡 🔥</div></div>
+</main>
+
+<section class="steps" id="passos"><div class="w">
+  <h2>Comece em 3 passos</h2>
+  <div class="grid3">
+    <div><b>1</b><h4>Instale o Riskaí</h4><p>Baixe grátis no Google Play.</p></div>
+    <div><b>2</b><h4>Permita a sobreposição</h4><p>Uma única permissão para a barra aparecer sobre os apps.</p></div>
+    <div><b>3</b><h4>Toque em Iniciar</h4><p>Abra qualquer app e comece a riscar.</p></div>
+  </div>
+</div></section>
+
+<section class="faq" id="faq">
+  <h2>Perguntas frequentes</h2>
+  <details><summary>O Riskaí é gratuito?</summary><p>Você baixa e começa a usar de graça.</p></details>
+  <details><summary>Funciona com qualquer caneta?</summary><p>Funciona com canetas ativas e também com o dedo.</p></details>
+  <details><summary>Meus cadernos vão para a nuvem?</summary><p>Não sem a sua autorização. Eles ficam no seu aparelho, e você pode sincronizar com o seu próprio Google Drive se quiser.</p></details>
+  <details><summary>Em quais aparelhos funciona?</summary><p>Tablets e celulares Android.</p></details>
+</section>
+
+<section class="cta" id="baixar">
+  <h2>Sua tela virou caderno.</h2>
+  <p>Baixe o Riskaí e comece a riscar agora.</p>
+  <a class="btn" href="https://play.google.com/store/apps/details?id=com.caneta">Baixar no Google Play →</a>
+</section>
+
+<footer><div class="w"><span>© 2026 Riskaí</span><nav><a href="https://dehcard.github.io/caneta-flutuante-privacidade/">Política de privacidade</a></nav></div></footer>
+</body>
+</html>
