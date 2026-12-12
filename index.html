@@ -27,6 +27,15 @@ nav{display:flex;gap:28px;align-items:center;font-size:14px;font-weight:600}
 nav a:not(.btn){color:#333}
 .btn{display:inline-flex;align-items:center;gap:8px;background:#111;color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px;transition:transform .15s}
 .menu{display:none;background:none;border:0;font-size:24px;width:40px;height:40px;cursor:pointer;color:#111}
+.pop{position:fixed;inset:0;z-index:50;background:rgba(17,17,17,.55);display:none;align-items:center;justify-content:center;padding:20px}
+.pop.on{display:flex}
+.pop .cx{background:var(--bg);border-radius:28px;max-width:440px;width:100%;padding:36px 30px 28px;text-align:center;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.pop .tag{display:inline-block;background:var(--yel);font-weight:700;font-size:13px;padding:4px 12px;border-radius:6px;margin-bottom:14px}
+.pop h3{font-size:26px;letter-spacing:-.02em;line-height:1.15;margin-bottom:10px}
+.pop p{color:var(--mut);font-size:15px;margin-bottom:22px}
+.pop .btn{width:100%;justify-content:center;margin-bottom:10px;padding:14px 20px;font-size:15px}
+.pop .btn.out{border:1.5px solid #111}
+.pop .fechar{position:absolute;top:12px;right:14px;background:none;border:0;font-size:26px;cursor:pointer;color:#555;width:40px;height:40px}
 .btn:hover{transform:translateY(-2px)}
 .btn.out{background:none;color:#111}
 .hero{text-align:center;padding-top:60px;padding-bottom:40px}
@@ -109,14 +118,14 @@ footer .w{flex-direction:column;align-items:center;text-align:center}
 <body>
 <header><div class="w">
   <a href="#"><img src="assinatura.png" alt="Riskaí"></a>
-  <nav><a href="#recursos">Recursos</a><a href="#passos">Como funciona</a><a href="#faq">Perguntas</a><a href="privacidade">Privacidade</a><a class="btn" href="#baixar">Baixar grátis ↓</a><button class="menu" aria-label="Abrir menu" onclick="document.body.classList.toggle('aberto')">☰</button></nav>
+  <nav><a href="#recursos">Recursos</a><a href="#passos">Como funciona</a><a href="#faq">Perguntas</a><a href="privacidade">Privacidade</a><a class="btn baixar" href="#baixar">Baixar grátis ↓</a><button class="menu" aria-label="Abrir menu" onclick="document.body.classList.toggle('aberto')">☰</button></nav>
 </div></header>
 
 <section class="hero w">
   <span class="pill">✦ Novo: comentários com print e escrita à mão</span>
   <h1>Escreva por cima de tudo</h1>
   <p>O Riskaí coloca uma caneta flutuante sobre qualquer app do seu dispositivo. Risque, grife e tire prints de PDFs, aulas e sites, e guarde tudo em cadernos organizados.</p>
-  <div class="acts"><a class="btn" href="#baixar">Baixar no Google Play →</a><a class="btn out" href="#recursos">Ver como funciona</a></div>
+  <div class="acts"><a class="btn baixar" href="#baixar">Baixar no Google Play →</a><a class="btn out" href="#recursos">Ver como funciona</a></div>
   <div class="tags"><span>Sobre qualquer app</span><span>Cadernos</span><span>PDF</span><span>Prints</span><span>Marca-texto</span></div>
   <div class="tab"><div class="scr">
     <div class="note"><b>Resumo</b><i></i><i style="background:var(--blue)"></i><i style="width:70%"></i></div>
@@ -159,10 +168,27 @@ footer .w{flex-direction:column;align-items:center;text-align:center}
 <section class="cta" id="baixar">
   <h2>Sua tela virou caderno.</h2>
   <p>Baixe o Riskaí e comece a riscar agora.</p>
-  <a class="btn" href="https://play.google.com/store/apps/details?id=com.caneta">Baixar no Google Play →</a>
+  <a class="btn baixar" href="https://play.google.com/store/apps/details?id=com.caneta">Baixar no Google Play →</a>
 </section>
 
 <footer><div class="w"><span>© 2026 Riskaí</span><nav><a href="privacidade">Política de privacidade</a></nav></div></footer>
 <script>document.querySelectorAll("header nav a").forEach(a=>a.onclick=()=>document.body.classList.remove("aberto"))</script>
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popt">
+  <div class="cx">
+    <button class="fechar" aria-label="Fechar" onclick="fecharPop()">×</button>
+    <span class="tag">Fase de testes</span>
+    <h3 id="popt">O Riskaí ainda está em testes</h3>
+    <p>Por enquanto, o app está disponível só para o grupo de testadores no Google Play. Cadastre-se para receber o acesso, ou baixe agora se você já faz parte do grupo.</p>
+    <a class="btn" href="https://forms.gle/o3aKNa12ePusCLyj7" target="_blank" rel="noopener">Quero ser testador →</a>
+    <a class="btn out" href="https://play.google.com/apps/testing/com.caneta" target="_blank" rel="noopener">Já me cadastrei, baixar o app</a>
+  </div>
+</div>
+<script>
+const pop=document.getElementById('pop');
+function fecharPop(){pop.classList.remove('on')}
+document.querySelectorAll('.baixar').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();document.body.classList.remove('aberto');pop.classList.add('on')}));
+pop.addEventListener('click',e=>{if(e.target===pop)fecharPop()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')fecharPop()});
+</script>
 </body>
 </html>
