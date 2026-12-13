@@ -20,7 +20,7 @@ html{scroll-behavior:smooth}
 body{font-family:J,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
 a{color:inherit;text-decoration:none}
 .w{max-width:1120px;margin:0 auto;padding:0 24px}
-header{position:sticky;top:0;z-index:9;background:rgba(250,247,240,.85);backdrop-filter:blur(10px)}
+header{position:sticky;top:0;z-index:9;background:rgba(250,247,240,.85);backdrop-filter:blur(10px);transition:box-shadow .25s}header.rolou{box-shadow:0 4px 20px rgba(0,0,0,.08)}
 header .w{display:flex;align-items:center;justify-content:space-between;height:68px}
 header img{height:38px}
 nav{display:flex;gap:28px;align-items:center;font-size:14px;font-weight:600}
@@ -172,7 +172,7 @@ footer .w{flex-direction:column;align-items:center;text-align:center}
 </section>
 
 <footer><div class="w"><span>© 2026 Riskaí</span><nav><a href="privacidade">Política de privacidade</a><a href="excluir-dados">Exclusão de dados</a></nav></div></footer>
-<script>document.querySelectorAll("header nav a").forEach(a=>a.onclick=()=>document.body.classList.remove("aberto"))</script>
+<script>document.querySelectorAll("header nav a").forEach(a=>a.onclick=()=>document.body.classList.remove("aberto"));{const h=document.querySelector("header"),f=()=>h.classList.toggle("rolou",scrollY>4);addEventListener("scroll",f,{passive:true});f()}</script>
 <div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popt">
   <div class="cx">
     <button class="fechar" aria-label="Fechar" onclick="fecharPop()">×</button>
