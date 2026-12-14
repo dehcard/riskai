@@ -151,6 +151,11 @@ footer .siga{gap:14px}footer .siga a{display:inline-flex;padding:4px;margin:-4px
 @media(max-width:760px){.bar{height:40px;padding:3px 8px;bottom:16px}.bar .x{display:none}.bar .i{width:18px;height:18px;margin:0 5px}.bar .on{width:30px;height:30px}.bar .ch{width:42px;height:25px}.bar .ch b{width:21px;height:21px}.bar .ch .i{width:15px;height:15px}.bar u{margin:0 3px}.bar s,.bar s:nth-child(n){width:14px;height:14px;margin:0 1.5px}.carimbos img{width:48px;height:48px}header nav .btn .i{display:none}}
 @media(max-width:350px){.bar .l{display:none}}
 @media(min-width:761px){.hero .scr p{margin:0 0 14px;max-width:560px}.cads div{font-size:11px}}
+.pop button.btn{font-family:inherit;border:0;cursor:pointer}.pop button.btn.out{border:1.5px solid #111}.pop h3:focus{outline:0}
+.pop .cx{max-height:100%;overflow:auto}
+.pop ol{list-style:none;counter-reset:n;text-align:left;margin-bottom:22px;font-size:15px}
+.pop li{counter-increment:n;position:relative;padding:3px 0 0 42px;min-height:30px;margin-bottom:12px}
+.pop li:before{content:counter(n);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:#c5e1f5;color:#111;font-weight:700;display:grid;place-items:center}
 /* tema escuro: segue o aparelho */
 :root{color-scheme:light dark;--risco:#222}
 .cads div,.cta{color:#111}
@@ -160,7 +165,7 @@ header{background:rgba(11,11,11,.85)}header.rolou{box-shadow:0 1px 0 #2c2c2c}
 nav a:not(.btn){color:#f2f2f2}.menu{color:#f2f2f2}
 .btn{background:#f2f2f2;color:#141414}.btn.out{background:none;color:#f2f2f2;box-shadow:inset 0 0 0 1px rgba(242,242,242,.25)}
 .cta .btn{background:#141414;color:#fff}
-.pop{background:rgba(0,0,0,.7)}.pop .cx{background:#1f1f1f}.pop .tag{color:#141414}.pop .btn.out{border:0;box-shadow:inset 0 0 0 1.5px rgba(242,242,242,.5)}.pop .fechar{color:#c8c8c8}
+.pop{background:rgba(0,0,0,.7)}.pop .cx{background:#1f1f1f}.pop .tag{color:#141414}.pop .btn.out,.pop button.btn.out{border:0;box-shadow:inset 0 0 0 1.5px rgba(242,242,242,.5)}.pop .fechar{color:#c8c8c8}
 .tags span{background:#262626;color:#f2f2f2}
 .tab{background:#3a3a3a;box-shadow:none}.scr{background:#1b1b1b}.scr p{color:#e4e4e4}
 mark{background:rgba(255,225,77,.32);color:inherit}.und{text-decoration-color:#ff6b6b}
@@ -234,16 +239,31 @@ details{background:#262626}
 <div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popt">
   <div class="cx">
     <button class="fechar" aria-label="Fechar" onclick="fecharPop()">×</button>
+    <div id="p1">
     <span class="tag">Fase de testes</span>
     <h3 id="popt">O Riskaí ainda está em testes</h3>
     <p>Por enquanto, o app está disponível só para o grupo de testadores no Google Play. Cadastre-se para receber o acesso, ou baixe agora se você já faz parte do grupo.</p>
     <a class="btn" href="https://forms.gle/o3aKNa12ePusCLyj7" target="_blank" rel="noopener">Quero ser testador <svg class="i" aria-hidden="true"><use href="#i-seta"/></svg></a>
-    <a class="btn out" href="https://play.google.com/apps/testing/com.caneta?hl=pt-BR" target="_blank" rel="noopener">Já me cadastrei, baixar o app</a>
+    <button type="button" class="btn out" onclick="passo(2)">Já me cadastrei, baixar o app</button>
+    </div>
+    <div id="p2" hidden>
+    <span class="tag">Último passo</span>
+    <h3 id="popt2" tabindex="-1">Aceite o convite do Google</h3>
+    <p>Você só precisa fazer isso uma vez. A página do Google pode aparecer em inglês.</p>
+    <ol>
+      <li>Entre com a <b>conta Google que você cadastrou</b>.</li>
+      <li>Toque em <b>“Become a tester”</b> (Tornar-se testador).</li>
+      <li>Depois, toque em <b>“download it on Google Play”</b> para baixar o app.</li>
+    </ol>
+    <a class="btn" href="https://play.google.com/apps/testing/com.caneta?hl=pt-BR" target="_blank" rel="noopener">Abrir o convite <svg class="i" aria-hidden="true"><use href="#i-seta"/></svg></a>
+    <button type="button" class="btn out" onclick="passo(1)">Voltar</button>
+    </div>
   </div>
 </div>
 <script>
 const pop=document.getElementById('pop');
-function fecharPop(){pop.classList.remove('on')}
+function passo(n){p1.hidden=n!==1;p2.hidden=n!==2;pop.setAttribute('aria-labelledby',n===1?'popt':'popt2');if(n===2)popt2.focus()}
+function fecharPop(){pop.classList.remove('on');passo(1)}
 document.querySelectorAll('.baixar').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();document.body.classList.remove('aberto');pop.classList.add('on')}));
 pop.addEventListener('click',e=>{if(e.target===pop)fecharPop()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')fecharPop()});
